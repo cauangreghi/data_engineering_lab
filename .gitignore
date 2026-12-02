@@ -1,0 +1,14 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+spark-3.3.1-bin-hadoop2/
+*.egg-info
+
+# Virtual environments
+.venv
+*.parquet
+*.tgz
+*.csv
