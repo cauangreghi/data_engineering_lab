@@ -20,4 +20,13 @@ df.filter(col("product_id") > 100).show(5, truncate=False)
 df.filter("marca = 'Fiat' AND product_id > 100").show(5, truncate=False)
 
 
-df.filter(df.filter(df.marca.isin(df.marca.isin(["Fiat"]))))
+df.filter(df.marca.isin(df.marca.isin(["Fiat"]))).show()
+df.filter(~df.marca.isin(df.marca.isin(["Fiat"]))).show(5)
+
+df.filter(df["product_id"].between(100, 200)).show(5, truncate=False)
+
+df.filter(df["product_id"].like("%100%")).show(5, truncate=False)
+
+df.filter(df["product_id"].like("%100%")).where("marca == 'Fiat'").show(
+    5, truncate=False
+)
